@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17253d">
+  <meta name="description" content="A private, browser-based toolkit for organizing fictional worlds.">
+  <title>StoryAtlas — Worldbuilding workspace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="StoryAtlas home"><span class="brand-mark" aria-hidden="true">SA</span><span>StoryAtlas<small>Worldbuilding workspace</small></span></a>
+    <div class="top-actions"><button class="button button-quiet" id="import-button" type="button">Import workspace</button><input id="import-file" type="file" accept="application/json,.json" hidden><button class="button button-primary" id="export-button" type="button">Export backup</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav id="navigation">
+        <button class="nav-item active" data-view="home" type="button"><span aria-hidden="true">⌂</span> Overview</button>
+        <button class="nav-item" data-view="characters" type="button"><span aria-hidden="true">◉</span> Characters</button>
+        <button class="nav-item" data-view="relationships" type="button"><span aria-hidden="true">⌘</span> Relationships &amp; family</button>
+        <button class="nav-item" data-view="timeline" type="button"><span aria-hidden="true">◷</span> Timeline</button>
+        <button class="nav-item" data-view="places" type="button"><span aria-hidden="true">⌖</span> Worldbuilding</button>
+        <button class="nav-item" data-view="lore" type="button"><span aria-hidden="true">▤</span> Lore &amp; canon</button>
+        <button class="nav-item" data-view="planner" type="button"><span aria-hidden="true">▦</span> Story planner</button>
+        <button class="nav-item" data-view="checks" type="button"><span aria-hidden="true">✓</span> Continuity check</button>
+      </nav>
+      <div class="privacy-note"><span aria-hidden="true">●</span><div><strong>Private by default</strong><p>Your workspace stays in this browser. Export a backup to move it.</p></div></div>
+    </aside>
+    <main id="main-content" tabindex="-1">
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="view-home" class="view"></section>
+      <section id="view-characters" class="view" hidden></section>
+      <section id="view-relationships" class="view" hidden></section>
+      <section id="view-timeline" class="view" hidden></section>
+      <section id="view-places" class="view" hidden></section>
+      <section id="view-lore" class="view" hidden></section>
+      <section id="view-planner" class="view" hidden></section>
+      <section id="view-checks" class="view" hidden></section>
+    </main>
+  </div>
+  <footer><span>StoryAtlas is an early open-source prototype.</span><span>Content is yours; this app does not upload it.</span></footer>
+</body>
+</html>
