@@ -6,6 +6,8 @@ A free, open-source worldbuilding toolkit for writers and small creative teams. 
 
 Open [`index.html`](index.html) in a modern browser. No installation, account, server, or build step is required. StoryAtlas stores your workspace in that browser's `localStorage`; data is not uploaded or synchronized. Use **Export backup** regularly, and keep exported files somewhere safe. Clearing browser data will remove the local workspace.
 
+To explore the app with fictional sample records, import [`templates/example-workspace.json`](templates/example-workspace.json). Import replaces the current browser workspace. Or start with a blank workspace; no sample data is loaded automatically.
+
 ## Included in this prototype
 
 - Character profiles with goals, histories, and birth/death dates
@@ -17,7 +19,7 @@ Open [`index.html`](index.html) in a modern browser. No installation, account, s
 - Continuity checks for missing relationship references, invalid dates, and impossible life-date ordering
 - JSON workspace import and export
 
-The continuity checker provides simple structural checks; it does not understand prose or guarantee that a story is contradiction-free. Your world data stays in your browser unless you choose to export or share it. Avoid putting sensitive information into an unencrypted shared device or exported file.
+The continuity checker provides simple structural checks; it does not understand prose or guarantee that a story is contradiction-free. Your world data stays in your browser unless you choose to export or share it. Avoid putting sensitive information into an unencrypted shared device or exported file. This prototype currently has no cloud sync or multi-user collaboration.
 
 ## Privacy and creative ownership
 

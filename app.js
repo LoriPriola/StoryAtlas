@@ -76,6 +76,11 @@ function dateLabel(value) {
   const date = new Date(`${value}T00:00:00`);
   return Number.isNaN(date.valueOf()) ? value : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date);
 }
+function isValidISODate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+}
 function recordForm(type) {
   const config = TYPES[type];
   const fields = config.fields.map((field) => {
@@ -130,7 +135,9 @@ function runChecks() {
     const name = String(character.name || '').trim().toLocaleLowerCase();
     if (name && seenNames.has(name)) issues.push(`Duplicate character name: “${character.name}”.`);
     else if (name) seenNames.set(name, character.id);
-    if (character.birthDate && character.deathDate && character.birthDate > character.deathDate) issues.push(`${character.name || 'A character'} has a birth date later than their death date.`);
+    if (character.birthDate && !isValidISODate(character.birthDate)) issues.push(`${character.name || 'A character'} has an invalid birth date.`);
+    if (character.deathDate && !isValidISODate(character.deathDate)) issues.push(`${character.name || 'A character'} has an invalid death date.`);
+    if (isValidISODate(character.birthDate) && isValidISODate(character.deathDate) && character.birthDate > character.deathDate) issues.push(`${character.name || 'A character'} has a birth date later than their death date.`);
   });
   data.relationships.forEach((relationship) => {
     const hasFrom = data.characters.some((character) => character.id === relationship.from);
@@ -139,7 +146,7 @@ function runChecks() {
     if (relationship.from && relationship.from === relationship.to) issues.push(`Relationship “${relationship.kind || 'untitled'}” links a character to themself.`);
   });
   data.timeline.forEach((event) => {
-    if (!event.date || Number.isNaN(Date.parse(`${event.date}T00:00:00`))) issues.push(`Timeline event “${event.title || 'untitled'}” has a missing or invalid date.`);
+    if (!isValidISODate(event.date)) issues.push(`Timeline event “${event.title || 'untitled'}” has a missing or invalid date.`);
   });
   return issues;
 }

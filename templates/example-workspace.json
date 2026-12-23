@@ -1,0 +1,75 @@
+{
+  "format": "storyatlas",
+  "version": 1,
+  "data": {
+    "characters": [
+      {
+        "id": "example-lyra",
+        "name": "Lyra Vale",
+        "role": "Cartographer",
+        "goals": "Map the shifting northern coast and learn why the old charts disagree.",
+        "history": "Raised among lighthouse keepers in the harbor town of Brineglass.",
+        "birthDate": "1998-04-12",
+        "deathDate": ""
+      },
+      {
+        "id": "example-ren",
+        "name": "Ren Orin",
+        "role": "Harbor archivist",
+        "goals": "Protect the town's records while making room for new discoveries.",
+        "history": "Lyra's longtime friend and a careful collector of local stories.",
+        "birthDate": "1995-09-03",
+        "deathDate": ""
+      }
+    ],
+    "relationships": [
+      {
+        "id": "example-relationship",
+        "from": "example-lyra",
+        "to": "example-ren",
+        "kind": "friend and collaborator",
+        "notes": "They trust each other, even when they disagree about which map to follow."
+      }
+    ],
+    "timeline": [
+      {
+        "id": "example-event-1",
+        "date": "2025-03-20",
+        "title": "The western beacon goes dark",
+        "description": "Lyra finds a tide mark on the lighthouse steps that is absent from every local chart."
+      },
+      {
+        "id": "example-event-2",
+        "date": "2025-03-22",
+        "title": "A map arrives in the archive",
+        "description": "Ren discovers a hand-drawn coastline hidden inside a donated ledger."
+      }
+    ],
+    "places": [
+      {
+        "id": "example-place",
+        "name": "Brineglass",
+        "category": "Harbor town",
+        "details": "A foggy coastal settlement known for its keepers, tidal clocks, and deep archive."
+      }
+    ],
+    "lore": [
+      {
+        "id": "example-lore",
+        "title": "The north coast shifts",
+        "category": "Open question",
+        "details": "Sailors report that some coves appear only at the lowest spring tides. The cause is not yet known."
+      }
+    ],
+    "planner": [
+      {
+        "id": "example-plan",
+        "chapter": "Chapter 1",
+        "title": "The uncharted tide",
+        "arc": "Lyra's search for the truth behind the maps",
+        "status": "Planned",
+        "summary": "The first strange tide mark pushes Lyra to compare her field notes with the old charts."
+      }
+    ]
+  }
+}
